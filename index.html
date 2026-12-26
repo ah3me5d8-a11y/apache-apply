@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apache 🚀 | تقديم شغل مندوب توصيل في القاهرة والجيزة</title>
+<meta name="description" content="قدّم على شغل مندوب توصيل مع رابيت في القاهرة والجيزة. اختار منطقتك وشيفتك وسجل بياناتك في دقيقة.">
+<meta name="theme-color" content="#0b6b3a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#0b6b3a;
+    --green-dark:#075029;
+    --green-soft:#e8f5ee;
+    --lime:#c7f000;
+    --ink:#12211a;
+    --muted:#5f6f66;
+    --line:#dbe6e0;
+    --bg:#f4f7f5;
+    --card:#ffffff;
+    --danger:#b3261e;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(11,107,58,.08);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Tajawal",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+    background:var(--bg); color:var(--ink);
+    line-height:1.7; font-size:16px;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 16px 48px}
+  .topbar{
+    background:var(--green); color:#fff; padding:14px 0;
+    position:sticky; top:0; z-index:10;
+    box-shadow:0 2px 10px rgba(0,0,0,.12);
+  }
+  .topbar .wrap{padding-bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;letter-spacing:.3px}
+  .brand span.dot{width:9px;height:9px;border-radius:50%;background:var(--lime);display:inline-block}
+  .topbar .tag{font-size:12.5px;opacity:.9;font-weight:500}
+  .hero{padding:26px 0 8px;text-align:center}
+  .hero h1{font-size:26px;line-height:1.35;margin:0 0 10px;font-weight:800}
+  .hero p{margin:0 auto 16px;color:var(--muted);font-size:15.5px;max-width:34ch}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:6px}
+  .badge{
+    background:var(--green-soft); color:var(--green-dark);
+    border:1px solid #cfe8da; border-radius:999px;
+    padding:6px 12px; font-size:13px; font-weight:600;
+  }
+  .card{
+    background:var(--card); border:1px solid var(--line);
+    border-radius:var(--radius); box-shadow:var(--shadow);
+    padding:20px 16px; margin-top:18px;
+  }
+  .card h2{font-size:20px;margin:0 0 6px;font-weight:800}
+  .card .sub{margin:0 0 18px;color:var(--muted);font-size:14px}
+  .field{margin-bottom:18px}
+  .field > label,.field > .label{display:block;font-weight:700;font-size:15px;margin-bottom:7px}
+  .label .opt{font-weight:500;color:var(--muted);font-size:13px}
+  .req{color:var(--danger);font-weight:800}
+  input[type=text],input[type=tel],input[type=date],select,textarea{
+    width:100%; font-family:inherit; font-size:16px; color:var(--ink);
+    background:#fbfdfc; border:1.5px solid var(--line); border-radius:12px;
+    padding:13px 14px; outline:none; transition:border-color .15s, box-shadow .15s;
+  }
+  textarea{min-height:88px;resize:vertical}
+  input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(11,107,58,.12);background:#fff}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .err{font-size:13px;color:var(--danger);margin-top:6px;font-weight:600;display:none}
+  .err.show{display:block}
+  .invalid{border-color:var(--danger)!important;background:#fff6f5!important}
+  .opts{display:grid;gap:9px}
+  .opts.two{grid-template-columns:1fr 1fr}
+  .opts.three{grid-template-columns:repeat(3,1fr)}
+  .opt-card{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:2px; border:1.5px solid var(--line); border-radius:13px;
+    padding:12px 6px; background:#fbfdfc; cursor:pointer;
+    font-size:14px; font-weight:600; text-align:center; transition:.15s;
+    position:relative;
+  }
+  .opt-card .em{font-size:19px;line-height:1.2}
+  .opt-card .small{font-size:11.5px;color:var(--muted);font-weight:500}
+  .opt-card input{position:absolute;opacity:0;pointer-events:none}
+  .opt-card:has(input:checked){border-color:var(--green);background:var(--green-soft);box-shadow:0 0 0 2px rgba(11,107,58,.15)}
+  .opt-card:has(input:disabled){opacity:.45;cursor:not-allowed}
+  .confirm{background:#f7fbf9;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:18px}
+  .confirm .head{font-weight:800;font-size:15px;margin-bottom:8px}
+  .chk{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;padding:6px 0;cursor:pointer}
+  .chk input{width:19px;height:19px;flex:0 0 19px;margin:3px 0 0;accent-color:var(--green)}
+  button{font-family:inherit;cursor:pointer;border:none}
+  .btn{
+    width:100%; display:flex; align-items:center; justify-content:center; gap:8px;
+    background:var(--green); color:#fff; font-size:17px; font-weight:800;
+    padding:16px; border-radius:14px; transition:.15s; box-shadow:0 6px 18px rgba(11,107,58,.22);
+  }
+  .btn:hover{background:var(--green-dark)}
+  .btn:active{transform:translateY(1px)}
+  .btn[disabled]{opacity:.65;cursor:progress;box-shadow:none}
+  .btn.ghost{background:#fff;color:var(--green-dark);border:1.5px solid var(--line);box-shadow:none;font-size:15px;padding:13px}
+  .btn.ghost:hover{background:#f2f7f4}
+  .row{display:grid;gap:10px;margin-top:12px}
+  .summary{display:grid;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:14px}
+  .summary .line{display:flex;justify-content:space-between;gap:14px;padding:11px 14px;font-size:14.5px;border-bottom:1px solid var(--line);background:#fff}
+  .summary .line:last-child{border-bottom:none}
+  .summary .line .k{color:var(--muted);font-weight:600;flex:0 0 auto}
+  .summary .line .v{font-weight:700;text-align:left;word-break:break-word}
+  .bonus-note{background:var(--green-soft);border:1px solid #cfe8da;border-radius:12px;padding:11px 13px;font-size:13.5px;margin-bottom:16px;color:var(--green-dark)}
+  .success{text-align:center;padding:8px 4px}
+  .success .big{font-size:44px;line-height:1;margin-bottom:6px}
+  .success h2{font-size:22px;margin:0 0 8px}
+  .success p{color:var(--muted);font-size:14.5px;margin:0 0 16px}
+  .ref-box{
+    background:var(--green-soft); border:1.5px dashed #9fd3b6; border-radius:14px;
+    padding:14px; margin-bottom:16px;
+  }
+  .ref-box .k{font-size:12.5px;color:var(--green-dark);font-weight:700;letter-spacing:.4px}
+  .ref-box .ref{font-size:24px;font-weight:800;letter-spacing:1px;direction:ltr;unicode-bidi:embed;margin-top:2px}
+  .steps{display:grid;gap:10px;text-align:right;margin-bottom:6px}
+  .step{display:flex;gap:10px;font-size:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+  .step .n{flex:0 0 24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .alert{
+    display:none; background:#fff6f5; border:1.5px solid #f2c6c1; color:var(--danger);
+    border-radius:12px; padding:12px 14px; font-size:14px; font-weight:600; margin-bottom:14px;
+  }
+  .alert.show{display:block}
+  .alert.info{background:#fffbe9;border-color:#f0e0a8;color:#7a5c00}
+  footer{margin-top:28px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.8}
+  footer .disc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;font-size:12px;text-align:right}
+  .hidden{display:none!important}
+  @media (min-width:520px){
+    .hero h1{font-size:30px}
+    .card{padding:24px 22px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span> Apache 🚀</div>
+    <div class="tag">فرص شغل مندوبين</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="hero">
+    <h1>ابدأ شغلك مع رابيت 🚀</h1>
+    <p>اختار منطقتك، اعرف نظام الأرباح وقبض الساعات، وقدّم على فرصة الشغل المناسبة ليك.</p>
+    <div class="badges">
+      <span class="badge">✅ ١١ منطقة متاحة</span>
+      <span class="badge">✅ قبض يومي للأوردرات</span>
+      <span class="badge">✅ بونص لحد ٣,٠٠٠ جنيه</span>
+    </div>
+  </section>
+
+  <!-- ============ FORM ============ -->
+  <section class="card" id="formCard">
+    <h2>📝 نموذج التقديم</h2>
+    <p class="sub">املأ بياناتك، راجعها، وبعدها أكّد التقديم. فريق التوظيف هيراجع طلبك ويتواصل معاك على رقم الموبايل.</p>
+
+    <div class="alert" id="formAlert" role="alert"></div>
+
+    <form id="applyForm" novalidate>
+
+      <div class="field">
+        <label for="name">الاسم بالكامل <span class="opt">(اختياري)</span></label>
+        <input type="text" id="name" name="name" autocomplete="name" placeholder="اكتب اسمك زي ما تحب نناديك بيه" maxlength="80">
+      </div>
+
+      <div class="field">
+        <label for="phone">رقم الموبايل <span class="req">*</span></label>
+        <input type="tel" id="phone" name="phone" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" maxlength="11" dir="ltr" style="text-align:right">
+        <div class="hint">رقم مصري من ١١ رقم بيبدأ بـ 01. هنتواصل معاك عليه لمراجعة بياناتك.</div>
+        <div class="err" id="phoneErr">اكتب رقم موبايل مصري صحيح: ١١ رقم ويبدأ بـ 01.</div>
+      </div>
+
+      <div class="field">
+        <label for="area">منطقة الشغل <span class="opt">(اختياري)</span></label>
+        <select id="area" name="area">
+          <option value="">اختار منطقتك</option>
+        </select>
+        <div class="hint" id="areaHint"></div>
+      </div>
+
+      <div class="field">
+        <div class="label">الشيفت المفضل <span class="opt">(اختياري)</span></div>
+        <div class="opts three" id="shiftOpts">
+          <label class="opt-card"><input type="radio" name="shift" value="5 ساعات"><span class="em">🌤️</span>٥ ساعات<span class="small">~10 أوردرات / يوم</span></label>
+          <label class="opt-card"><input type="radio" name="shift" value="9 ساعات"><span class="em">☀️</span>٩ ساعات<span class="small">~15 أوردرات / يوم</span></label>
+          <label class="opt-card"><input type="radio" name="shift" value="12 ساعة"><span class="em">🌙</span>١٢ ساعة<span class="small">~20 أوردرات / يوم</span></label>
+        </div>
+        <div class="hint" id="shiftHint">أعداد الأوردرات متوسطات تقديرية حسب الشيفت.</div>
+      </div>
+
+      <div class="field">
+        <div class="label">وسيلة التنقل <span class="opt">(اختياري)</span></div>
+        <div class="opts three">
+          <label class="opt-card"><input type="radio" name="transport" value="موتوسيكل"><span class="em">🛵</span>موتوسيكل</label>
+          <label class="opt-card"><input type="radio" name="transport" value="عجلة"><span class="em">🚲</span>عجلة</label>
+          <label class="opt-card"><input type="radio" name="transport" value="أخرى"><span class="em">🚶</span>أخرى</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="label">عندك خبرة سابقة في التوصيل؟ <span class="opt">(اختياري)</span></div>
+        <div class="opts two">
+          <label class="opt-card"><input type="radio" name="experience" value="عندي خبرة"><span class="em">✅</span>آه، عندي خبرة</label>
+          <label class="opt-card"><input type="radio" name="experience" value="أول مرة"><span class="em">🙋</span>لأ، أول مرة</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="startDate">تاريخ بداية الشغل المتوقع <span class="opt">(اختياري)</span></label>
+        <input type="date" id="startDate" name="startDate">
+      </div>
+
+      <div class="field">
+        <label for="notes">ملاحظات <span class="opt">(اختياري)</span></label>
+        <textarea id="notes" name="notes" maxlength="500" placeholder="أي حاجة تحب تضيفها (مثلاً: الشيفت اللي يناسبك، أو استفسار)"></textarea>
+      </div>
+
+      <div class="confirm">
+        <div class="head">✅ تأكيدات مهمة قبل التقديم</div>
+        <label class="chk"><input type="checkbox" class="confirm-chk" id="chk1"><span>قريت تفاصيل تسعيرة منطقتي وفاهمها.</span></label>
+        <label class="chk"><input type="checkbox" class="confirm-chk" id="chk2"><span>فاهم نظام الشيفت وقبض الساعات (لو متاح في منطقتي).</span></label>
+        <label class="chk"><input type="checkbox" class="confirm-chk" id="chk3"><span>أنا مهتم فعلاً بالشغل في المنطقة اللي اخترتها وجاهز أبدأ في التاريخ اللي كتبته.</span></label>
+        <label class="chk"><input type="checkbox" class="confirm-chk" id="chk4"><span>بأكد إن البيانات اللي كتبتها صحيحة.</span></label>
+        <div class="err" id="chkErr">لازم توافق على التأكيدات دي قبل المراجعة.</div>
+      </div>
+
+      <button type="submit" class="btn" id="reviewBtn">🚀 مراجعة الطلب قبل التقديم</button>
+      <div class="hint" style="text-align:center;margin-top:10px">🔒 رقمك بيتسجل عند فريق التوظيف بس، ومش بيتنشر في أي مكان.</div>
+    </form>
+  </section>
+
+  <!-- ============ REVIEW ============ -->
+  <section class="card hidden" id="reviewCard">
+    <h2>📋 ملخص طلبك</h2>
+    <p class="sub">راجع بياناتك كويس قبل ما تأكد التقديم.</p>
+    <div class="summary" id="summaryBox"></div>
+    <div class="bonus-note" id="bonusNote"></div>
+    <div class="alert" id="reviewAlert" role="alert"></div>
+    <button class="btn" id="submitBtn">✅ تأكيد وإرسال الطلب</button>
+    <div class="row">
+      <button class="btn ghost" id="editBtn">✏️ تعديل البيانات</button>
+    </div>
+  </section>
+
+  <!-- ============ SUCCESS ============ -->
+  <section class="card hidden" id="successCard">
+    <div class="success">
+      <div class="big">🎉</div>
+      <h2>طلبك وصل بنجاح</h2>
+      <p>فريق التوظيف هيراجع بياناتك ويتواصل معاك على رقم الموبايل اللي سجلته.</p>
+      <div class="ref-box">
+        <div class="k">رقم مرجع الطلب</div>
+        <div class="ref" id="refNumber">—</div>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="n">١</span><span>سجل طلبك واختار منطقتك والشيفت اللي يناسبك. احتفظ برقم مرجع الطلب.</span></div>
+        <div class="step"><span class="n">٢</span><span>فريق التوظيف هيراجع بياناتك ويكلمك على رقم الموبايل.</span></div>
+        <div class="step"><span class="n">٣</span><span>هتتأكد من التسعيرة النهائية ونظام القبض والشيفت المتاح في منطقتك قبل ما تبدأ شغل.</span></div>
+      </div>
+      <div class="row">
+        <button class="btn ghost" id="againBtn">🔄 تقديم طلب تاني</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="disc">ℹ️ Apache منصة توظيف مستقلة لعرض فرص العمل مع رابيت، وليست الموقع الرسمي لشركة رابيت (Rabbit). كل الأرقام المعروضة تقديرية، والبيانات والقواعد النهائية يتم تأكيدها من فريق التوظيف عند التواصل مع مقدم الطلب.</div>
+    <div>© ٢٠٢٦ Apache — كل الحقوق محفوظة</div>
+  </footer>
+</div>
+
+<script>
+/* ===================== الإعدادات ===================== */
+var ENDPOINT = "https://script.google.com/macros/s/AKfycbxZEZah6GhiJCH8S4hgkZLfyJJXnF4KHk8w--13PcAQ20Nk9_UMViapu3CiMDzxIk9b/exec"; // رابط النشر (web app) من Apps Script
+
+/* ===================== بيانات المناطق ===================== */
+var AREAS = [
+  {ar:"المقطم",        en:"Mokattam",     bonus:2000},
+  {ar:"المعادي",       en:"Maadi",        bonus:null},
+  {ar:"مدينة نصر",     en:"Nasr City",    bonus:2000},
+  {ar:"مصر الجديدة",   en:"Heliopolis",   bonus:2000},
+  {ar:"أكتوبر",        en:"October",      bonus:3000},
+  {ar:"التجمع",        en:"New Cairo",    bonus:3000},
+  {ar:"الرحاب",        en:"Rehab",        bonus:3000},
+  {ar:"ميفيدا",        en:"Mivida",       bonus:3000},
+  {ar:"الشيخ زايد",    en:"Sheikh Zayed", bonus:2000},
+  {ar:"دريم",          en:"Dream",        bonus:3000},
+  {ar:"الدقي",         en:"Dokki",        bonus:null, shift5Only:true}
+];
+
+/* ===================== عناصر الصفحة ===================== */
+var $ = function(id){ return document.getElementById(id); };
+var formCard = $("formCard"), reviewCard = $("reviewCard"), successCard = $("successCard");
+var form = $("applyForm"), areaSel = $("area");
+var phoneInput = $("phone"), phoneErr = $("phoneErr");
+var formAlert = $("formAlert"), reviewAlert = $("reviewAlert");
+
+/* ===================== تهيئة المناطق ===================== */
+AREAS.forEach(function(a){
+  var o = document.createElement("option");
+  o.value = a.ar;
+  o.textContent = a.ar + " — " + a.en;
+  areaSel.appendChild(o);
+});
+
+/* ===================== أدوات ===================== */
+function show(el, msg){ el.textContent = msg; el.classList.add("show"); }
+function hide(el){ el.textContent = ""; el.classList.remove("show"); }
+function normalizePhone(v){ return (v||"").replace(/[^\d]/g,"").slice(0,11); }
+function validPhone(v){ return /^01\d{9}$/.test(v); }
+function esc(s){ return String(s||"").replace(/[&<>"']/g, function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]; }); }
+function areaInfo(name){ for (var i=0;i<AREAS.length;i++){ if (AREAS[i].ar === name) return AREAS[i]; } return null; }
+function pickedRadio(name){
+  var el = document.querySelector('input[name="'+name+'"]:checked');
+  return el ? el.value : "";
+}
+function setSection(which){
+  formCard.classList.toggle("hidden", which !== "form");
+  reviewCard.classList.toggle("hidden", which !== "review");
+  successCard.classList.toggle("hidden", which !== "success");
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ===================== الموبايل: أرقام فقط ===================== */
+phoneInput.addEventListener("input", function(){
+  var clean = normalizePhone(phoneInput.value);
+  if (phoneInput.value !== clean) phoneInput.value = clean;
+  if (validPhone(clean)) { phoneErr.classList.remove("show"); phoneInput.classList.remove("invalid"); }
+});
+
+/* ===================== المنطقة: شيفت الدقي ===================== */
+areaSel.addEventListener("change", function(){
+  var info = areaInfo(areaSel.value);
+  var hint = $("areaHint");
+  var shiftInputs = document.querySelectorAll('input[name="shift"]');
+  if (info && info.shift5Only){
+    hint.textContent = "الدقي فيها شيفت ٥ ساعات بس.";
+    shiftInputs.forEach(function(r){
+      var only5 = (r.value === "5 ساعات");
+      r.disabled = !only5;
+      if (!only5 && r.checked) r.checked = false;
+    });
+  } else {
+    hint.textContent = "";
+    shiftInputs.forEach(function(r){ r.disabled = false; });
+  }
+});
+
+/* ===================== المراجعة ===================== */
+form.addEventListener("submit", function(ev){
+  ev.preventDefault();
+  hide(formAlert);
+  hide(reviewAlert);
+
+  var phone = normalizePhone(phoneInput.value);
+  phoneInput.value = phone;
+  if (!validPhone(phone)){
+    phoneInput.classList.add("invalid");
+    phoneErr.classList.add("show");
+    phoneInput.focus();
+    return;
+  }
+  phoneInput.classList.remove("invalid");
+  phoneErr.classList.remove("show");
+
+  var allConfirmed = ["chk1","chk2","chk3","chk4"].every(function(id){ return $(id).checked; });
+  if (!allConfirmed){ $("chkErr").classList.add("show"); return; }
+  $("chkErr").classList.remove("show");
+
+  var data = collect();
+  if (isDuplicateLocally(data.phone, data.area)){
+    show(formAlert, "الرقم ده مقدم قبل كده على نفس المنطقة (" + (data.area || "من غير منطقة") + "). لو عايز تعدل بياناتك، كلم فريق التوظيف.");
+    return;
+  }
+
+  renderSummary(data);
+  setSection("review");
+});
+
+function collect(){
+  return {
+    name: ($("name").value || "").trim(),
+    phone: normalizePhone(phoneInput.value),
+    area: areaSel.value || "",
+    shift: pickedRadio("shift"),
+    transport: pickedRadio("transport"),
+    experience: pickedRadio("experience"),
+    startDate: $("startDate").value || "",
+    notes: ($("notes").value || "").trim()
+  };
+}
+
+function renderSummary(d){
+  var rows = [
+    ["الاسم", d.name || "—"],
+    ["رقم الموبايل", d.phone],
+    ["منطقة الشغل", d.area || "—"],
+    ["الشيفت", d.shift || "—"],
+    ["وسيلة التنقل", d.transport || "—"],
+    ["خبرة سابقة", d.experience || "—"],
+    ["تاريخ البداية", d.startDate ? formatDate(d.startDate) : "—"],
+    ["ملاحظات", d.notes || "—"]
+  ];
+  $("summaryBox").innerHTML = rows.map(function(r){
+    return '<div class="line"><span class="k">'+esc(r[0])+'</span><span class="v">'+esc(r[1])+'</span></div>';
+  }).join("");
+
+  var info = areaInfo(d.area);
+  var note = $("bonusNote");
+  if (info && info.bonus){
+    note.textContent = "🎁 البونص الترحيبي في " + info.ar + ": " + info.bonus.toLocaleString("en-US") + " جنيه خلال الشهر الأول من العمل.";
+    note.classList.remove("hidden");
+  } else if (info){
+    note.textContent = "🎁 البونص الترحيبي في " + info.ar + " بيتم تأكيده مع فريق التوظيف عند التواصل.";
+    note.classList.remove("hidden");
+  } else {
+    note.classList.add("hidden");
+  }
+}
+
+function formatDate(iso){
+  try {
+    var p = iso.split("-");
+    return p[2] + "/" + p[1] + "/" + p[0];
+  } catch(e){ return iso; }
+}
+
+/* ===================== حماية من التكرار (على الجهاز) ===================== */
+var LS_KEY = "apache_applications_v1";
+function localApps(){
+  try { return JSON.parse(localStorage.getItem(LS_KEY) || "[]"); } catch(e){ return []; }
+}
+function isDuplicateLocally(phone, area){
+  var key = phone + "|" + (area || "");
+  return localApps().some(function(a){ return (a.phone + "|" + (a.area || "")) === key; });
+}
+function rememberLocally(rec){
+  try {
+    var list = localApps();
+    list.push(rec);
+    localStorage.setItem(LS_KEY, JSON.stringify(list));
+  } catch(e){}
+}
+
+/* ===================== الإرسال ===================== */
+var submitBtn = $("submitBtn");
+submitBtn.addEventListener("click", function(){
+  if (submitBtn.disabled) return;
+  hide(reviewAlert);
+  var data = collect();
+  data.action = "apply";
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "⏳ جاري الإرسال...";
+
+  fetch(ENDPOINT, {
+    method: "POST",
+    headers: {"Content-Type": "text/plain;charset=utf-8"},
+    body: JSON.stringify(data),
+    redirect: "follow"
+  })
+  .then(function(r){ return r.text(); })
+  .then(function(txt){
+    var res;
+    try { res = JSON.parse(txt); } catch(e){ throw new Error("bad_response"); }
+    if (res.ok){
+      rememberLocally({phone:data.phone, area:data.area, ref:res.ref, at:Date.now()});
+      $("refNumber").textContent = res.ref;
+      setSection("success");
+    } else if (res.code === "duplicate"){
+      show(reviewAlert, "الرقم ده مقدم قبل كده على نفس المنطقة. لو عايز تعدل بياناتك، كلم فريق التوظيف.");
+    } else if (res.code === "bad_phone"){
+      setSection("form");
+      phoneInput.classList.add("invalid");
+      show(formAlert, "رقم الموبايل مش صحيح. اكتب ١١ رقم يبدأ بـ 01.");
+    } else {
+      show(reviewAlert, res.message || "حصلت مشكلة وإحنا بنسجل طلبك. جرب تاني بعد شوية.");
+    }
+  })
+  .catch(function(){
+    show(reviewAlert, "مش قادرين نوصل للسيرفر دلوقتي. اتأكد من النت وجرب تاني.");
+  })
+  .then(function(){
+    submitBtn.disabled = false;
+    submitBtn.textContent = "✅ تأكيد وإرسال الطلب";
+  });
+});
+
+/* ===================== أزرار ===================== */
+$("editBtn").addEventListener("click", function(){ setSection("form"); });
+$("againBtn").addEventListener("click", function(){
+  form.reset();
+  areaSel.value = "";
+  $("areaHint").textContent = "";
+  document.querySelectorAll('input[name="shift"]').forEach(function(r){ r.disabled = false; });
+  hide(formAlert);
+  setSection("form");
+});
+</script>
+</body>
+</html>

@@ -88,7 +88,6 @@
   .opt-card input{position:absolute;opacity:0;pointer-events:none}
   .opt-card:has(input:checked){border-color:var(--green);background:var(--green-soft);box-shadow:0 0 0 2px rgba(11,107,58,.15)}
   .opt-card:has(input:disabled){opacity:.45;cursor:not-allowed}
-  .opt-card.locked{border-color:var(--green);background:var(--green-soft);box-shadow:0 0 0 2px rgba(11,107,58,.15);cursor:default}
   .confirm{background:#f7fbf9;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:18px}
   .confirm .head{font-weight:800;font-size:15px;margin-bottom:8px}
   .chk{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;padding:6px 0;cursor:pointer}
@@ -200,11 +199,12 @@
       </div>
 
       <div class="field">
-        <div class="label">وسيلة التنقل</div>
-        <div class="opts">
-          <div class="opt-card locked"><span class="em">🛵</span>موتوسيكل</div>
+        <div class="label">وسيلة التنقل <span class="opt">(اختياري)</span></div>
+        <div class="opts three">
+          <label class="opt-card"><input type="radio" name="transport" value="موتوسيكل"><span class="em">🛵</span>موتوسيكل</label>
+          <label class="opt-card"><input type="radio" name="transport" value="عجلة"><span class="em">🚲</span>عجلة</label>
+          <label class="opt-card"><input type="radio" name="transport" value="أخرى"><span class="em">🚶</span>أخرى</label>
         </div>
-        <div class="hint">الموتوسيكل هي وسيلة التنقل المتاحة حالياً.</div>
       </div>
 
       <div class="field">
@@ -393,7 +393,7 @@ function collect(){
     phone: normalizePhone(phoneInput.value),
     area: areaSel.value || "",
     shift: pickedRadio("shift"),
-    transport: "موتوسيكل",
+    transport: pickedRadio("transport"),
     experience: pickedRadio("experience"),
     startDate: $("startDate").value || "",
     notes: ($("notes").value || "").trim()
